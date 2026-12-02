@@ -24,6 +24,9 @@ type Options struct {
 	// before substituting a string placeholder. Zero uses the default
 	// (3).
 	MaxRecursionDepth int
+
+	input   bool
+	partial bool
 }
 
 const defaultMaxRecursionDepth = 3
@@ -69,6 +72,7 @@ func ForInputE(md protoreflect.MessageDescriptor, opts Options) (_ map[string]an
 			panic(r)
 		}
 	}()
+	opts.input = true
 	return messageSchema(md, opts, nil, isInputField), nil
 }
 
@@ -160,7 +164,7 @@ func messageSchema(
 
 		// Real oneofs → anyOf {oneOf:...}; synthetic oneofs
 		// (proto3 `optional`) fall through as ordinary optional fields.
-		if oneof := fd.ContainingOneof(); oneof != nil && !oneof.IsSynthetic() {
+		if oneof := fd.ContainingOneof(); oneof != nil && !oneof.IsSynthetic() && !opts.partial {
 			key := string(oneof.Name())
 			oneOfGroups[key] = append(oneOfGroups[key], map[string]any{
 				"properties": map[string]any{name: fieldSchema(fd, opts, seen, filter)},
@@ -169,8 +173,13 @@ func messageSchema(
 			continue
 		}
 
-		properties[name] = fieldSchema(fd, opts, seen, filter)
-		if isRequired(fd) {
+		fieldOpts := opts
+		if opts.input && hasUpdateMask(md) && fd.Message() != nil &&
+			!fd.IsList() && !fd.IsMap() && proto.HasExtension(fd.Message().Options(), annotations.E_Resource) {
+			fieldOpts.partial = true
+		}
+		properties[name] = fieldSchema(fd, fieldOpts, seen, filter)
+		if (!opts.partial && isRequired(fd)) || (opts.partial && isIdentifier(fd)) {
 			required = append(required, name)
 		}
 	}
@@ -225,7 +234,11 @@ func fieldSchema(
 		schema = scalarFieldSchema(fd)
 	}
 
-	maps.Copy(schema, extractValidateConstraints(fd))
+	// A static schema cannot know which resource fields update_mask selects.
+	// Keep identifier constraints; defer mutable value rules to the upstream RPC.
+	if !opts.partial || isIdentifier(fd) {
+		maps.Copy(schema, extractValidateConstraints(fd))
+	}
 
 	// Array wrapper and inner item both receive field-level
 	// decorations so description renders regardless of which shape
@@ -233,7 +246,9 @@ func fieldSchema(
 	// wrapper.
 	if fd.IsList() {
 		list := map[string]any{"type": "array", "items": schema}
-		applyRepeatedRules(fd, list)
+		if !opts.partial {
+			applyRepeatedRules(fd, list)
+		}
 		decorateFieldSchema(fd, list)
 		return list
 	}
@@ -369,7 +384,7 @@ func mapFieldSchema(
 	valueSchema := fieldSchema(fd.MapValue(), opts, seen, filter)
 
 	// buf.validate map.keys / map.values overlays
-	if rules := fieldRules(fd); rules != nil {
+	if rules := fieldRules(fd); rules != nil && !opts.partial {
 		if m := rules.GetMap(); m != nil {
 			overlay(keySchema, convertFieldRules(m.GetKeys()))
 			overlay(valueSchema, convertFieldRules(m.GetValues()))
@@ -903,4 +918,14 @@ outer:
 		out = append(out, trimmed)
 	}
 	return strings.Join(out, "\n")
+}
+
+// hasUpdateMask recognizes AIP-style partial updates independently of RPC names.
+func hasUpdateMask(md protoreflect.MessageDescriptor) bool {
+	f := md.Fields().ByName("update_mask")
+	return f != nil && !f.IsList() && f.Message() != nil && f.Message().FullName() == "google.protobuf.FieldMask"
+}
+func isIdentifier(fd protoreflect.FieldDescriptor) bool {
+	behaviors, _ := proto.GetExtension(fd.Options(), annotations.E_FieldBehavior).([]annotations.FieldBehavior)
+	return slices.Contains(behaviors, annotations.FieldBehavior_IDENTIFIER)
 }

@@ -1379,6 +1379,339 @@ func (x *Deep) GetL1() *Deep_L1 {
 	return nil
 }
 
+// MaskResource is shared by create, update, and output schemas.
+type MaskResource struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Name     string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Title    string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Tags     []string               `protobuf:"bytes,3,rep,name=tags,proto3" json:"tags,omitempty"`
+	Labels   map[string]string      `protobuf:"bytes,4,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Detail   *MaskDetail            `protobuf:"bytes,5,opt,name=detail,proto3" json:"detail,omitempty"`
+	Computed string                 `protobuf:"bytes,6,opt,name=computed,proto3" json:"computed,omitempty"`
+	// Types that are valid to be assigned to Choice:
+	//
+	//	*MaskResource_Text
+	//	*MaskResource_Count
+	Choice        isMaskResource_Choice `protobuf_oneof:"choice"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MaskResource) Reset() {
+	*x = MaskResource{}
+	mi := &file_fixtures_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MaskResource) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MaskResource) ProtoMessage() {}
+
+func (x *MaskResource) ProtoReflect() protoreflect.Message {
+	mi := &file_fixtures_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MaskResource.ProtoReflect.Descriptor instead.
+func (*MaskResource) Descriptor() ([]byte, []int) {
+	return file_fixtures_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *MaskResource) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MaskResource) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *MaskResource) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+func (x *MaskResource) GetLabels() map[string]string {
+	if x != nil {
+		return x.Labels
+	}
+	return nil
+}
+
+func (x *MaskResource) GetDetail() *MaskDetail {
+	if x != nil {
+		return x.Detail
+	}
+	return nil
+}
+
+func (x *MaskResource) GetComputed() string {
+	if x != nil {
+		return x.Computed
+	}
+	return ""
+}
+
+func (x *MaskResource) GetChoice() isMaskResource_Choice {
+	if x != nil {
+		return x.Choice
+	}
+	return nil
+}
+
+func (x *MaskResource) GetText() string {
+	if x != nil {
+		if x, ok := x.Choice.(*MaskResource_Text); ok {
+			return x.Text
+		}
+	}
+	return ""
+}
+
+func (x *MaskResource) GetCount() int32 {
+	if x != nil {
+		if x, ok := x.Choice.(*MaskResource_Count); ok {
+			return x.Count
+		}
+	}
+	return 0
+}
+
+type isMaskResource_Choice interface {
+	isMaskResource_Choice()
+}
+
+type MaskResource_Text struct {
+	Text string `protobuf:"bytes,7,opt,name=text,proto3,oneof"`
+}
+
+type MaskResource_Count struct {
+	Count int32 `protobuf:"varint,8,opt,name=count,proto3,oneof"`
+}
+
+func (*MaskResource_Text) isMaskResource_Choice() {}
+
+func (*MaskResource_Count) isMaskResource_Choice() {}
+
+type MaskDetail struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MaskDetail) Reset() {
+	*x = MaskDetail{}
+	mi := &file_fixtures_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MaskDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MaskDetail) ProtoMessage() {}
+
+func (x *MaskDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_fixtures_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MaskDetail.ProtoReflect.Descriptor instead.
+func (*MaskDetail) Descriptor() ([]byte, []int) {
+	return file_fixtures_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *MaskDetail) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+type CreateMaskResourceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Resource      *MaskResource          `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateMaskResourceRequest) Reset() {
+	*x = CreateMaskResourceRequest{}
+	mi := &file_fixtures_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateMaskResourceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateMaskResourceRequest) ProtoMessage() {}
+
+func (x *CreateMaskResourceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_fixtures_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateMaskResourceRequest.ProtoReflect.Descriptor instead.
+func (*CreateMaskResourceRequest) Descriptor() ([]byte, []int) {
+	return file_fixtures_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *CreateMaskResourceRequest) GetResource() *MaskResource {
+	if x != nil {
+		return x.Resource
+	}
+	return nil
+}
+
+// The field name and type, not the message name, select partial-update semantics.
+type ChangeResourceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Resource      *MaskResource          `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
+	UpdateMask    *fieldmaskpb.FieldMask `protobuf:"bytes,2,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	RequestId     string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChangeResourceRequest) Reset() {
+	*x = ChangeResourceRequest{}
+	mi := &file_fixtures_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChangeResourceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangeResourceRequest) ProtoMessage() {}
+
+func (x *ChangeResourceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_fixtures_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangeResourceRequest.ProtoReflect.Descriptor instead.
+func (*ChangeResourceRequest) Descriptor() ([]byte, []int) {
+	return file_fixtures_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ChangeResourceRequest) GetResource() *MaskResource {
+	if x != nil {
+		return x.Resource
+	}
+	return nil
+}
+
+func (x *ChangeResourceRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+func (x *ChangeResourceRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+// A similarly named field of the wrong type must not enable partial validation.
+type WrongMaskTypeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Resource      *MaskResource          `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
+	UpdateMask    string                 `protobuf:"bytes,2,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WrongMaskTypeRequest) Reset() {
+	*x = WrongMaskTypeRequest{}
+	mi := &file_fixtures_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WrongMaskTypeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WrongMaskTypeRequest) ProtoMessage() {}
+
+func (x *WrongMaskTypeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_fixtures_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WrongMaskTypeRequest.ProtoReflect.Descriptor instead.
+func (*WrongMaskTypeRequest) Descriptor() ([]byte, []int) {
+	return file_fixtures_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *WrongMaskTypeRequest) GetResource() *MaskResource {
+	if x != nil {
+		return x.Resource
+	}
+	return nil
+}
+
+func (x *WrongMaskTypeRequest) GetUpdateMask() string {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return ""
+}
+
 type Deep_L1 struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	L2            *Deep_L1_L2            `protobuf:"bytes,1,opt,name=l2,proto3" json:"l2,omitempty"`
@@ -1388,7 +1721,7 @@ type Deep_L1 struct {
 
 func (x *Deep_L1) Reset() {
 	*x = Deep_L1{}
-	mi := &file_fixtures_proto_msgTypes[19]
+	mi := &file_fixtures_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1400,7 +1733,7 @@ func (x *Deep_L1) String() string {
 func (*Deep_L1) ProtoMessage() {}
 
 func (x *Deep_L1) ProtoReflect() protoreflect.Message {
-	mi := &file_fixtures_proto_msgTypes[19]
+	mi := &file_fixtures_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1432,7 +1765,7 @@ type Deep_L1_L2 struct {
 
 func (x *Deep_L1_L2) Reset() {
 	*x = Deep_L1_L2{}
-	mi := &file_fixtures_proto_msgTypes[20]
+	mi := &file_fixtures_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1444,7 +1777,7 @@ func (x *Deep_L1_L2) String() string {
 func (*Deep_L1_L2) ProtoMessage() {}
 
 func (x *Deep_L1_L2) ProtoReflect() protoreflect.Message {
-	mi := &file_fixtures_proto_msgTypes[20]
+	mi := &file_fixtures_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1476,7 +1809,7 @@ type Deep_L1_L2_L3 struct {
 
 func (x *Deep_L1_L2_L3) Reset() {
 	*x = Deep_L1_L2_L3{}
-	mi := &file_fixtures_proto_msgTypes[21]
+	mi := &file_fixtures_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1488,7 +1821,7 @@ func (x *Deep_L1_L2_L3) String() string {
 func (*Deep_L1_L2_L3) ProtoMessage() {}
 
 func (x *Deep_L1_L2_L3) ProtoReflect() protoreflect.Message {
-	mi := &file_fixtures_proto_msgTypes[21]
+	mi := &file_fixtures_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1515,7 +1848,7 @@ var File_fixtures_proto protoreflect.FileDescriptor
 
 const file_fixtures_proto_rawDesc = "" +
 	"\n" +
-	"\x0efixtures.proto\x12\x14protomcp.testdata.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/protobuf/any.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\x97\x02\n" +
+	"\x0efixtures.proto\x12\x14protomcp.testdata.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x19google/protobuf/any.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\x97\x02\n" +
 	"\aScalars\x12\f\n" +
 	"\x01s\x18\x01 \x01(\tR\x01s\x12\f\n" +
 	"\x01b\x18\x02 \x01(\bR\x01b\x12\x10\n" +
@@ -1660,7 +1993,38 @@ const file_fixtures_proto_rawDesc = "" +
 	"\x02L2\x123\n" +
 	"\x02l3\x18\x01 \x01(\v2#.protomcp.testdata.v1.Deep.L1.L2.L3R\x02l3\x1a\x18\n" +
 	"\x02L3\x12\x12\n" +
-	"\x04leaf\x18\x01 \x01(\tR\x04leaf*A\n" +
+	"\x04leaf\x18\x01 \x01(\tR\x04leaf\"\xf6\x03\n" +
+	"\fMaskResource\x12/\n" +
+	"\x04name\x18\x01 \x01(\tB\x1b\xe0A\b\xbaH\x15r\x132\x11^resources/[^/]+$R\x04name\x12 \n" +
+	"\x05title\x18\x02 \x01(\tB\n" +
+	"\xe0A\x02\xbaH\x04r\x02\x18\x14R\x05title\x12\"\n" +
+	"\x04tags\x18\x03 \x03(\tB\x0e\xbaH\v\x92\x01\b\b\x01\"\x04r\x02\x18\x05R\x04tags\x12Z\n" +
+	"\x06labels\x18\x04 \x03(\v2..protomcp.testdata.v1.MaskResource.LabelsEntryB\x12\xbaH\x0f\x9a\x01\f\"\x04r\x02\x18\x05*\x04r\x02\x18\x05R\x06labels\x128\n" +
+	"\x06detail\x18\x05 \x01(\v2 .protomcp.testdata.v1.MaskDetailR\x06detail\x12\x1f\n" +
+	"\bcomputed\x18\x06 \x01(\tB\x03\xe0A\x03R\bcomputed\x12\x1d\n" +
+	"\x04text\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x05H\x00R\x04text\x12\x1f\n" +
+	"\x05count\x18\b \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x00R\x05count\x1a9\n" +
+	"\vLabelsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:3\xeaA0\n" +
+	"\x18example.com/MaskResource\x12\x14resources/{resource}B\b\n" +
+	"\x06choice\",\n" +
+	"\n" +
+	"MaskDetail\x12\x1e\n" +
+	"\x04text\x18\x01 \x01(\tB\n" +
+	"\xe0A\x02\xbaH\x04r\x02\x18\x05R\x04text\"`\n" +
+	"\x19CreateMaskResourceRequest\x12C\n" +
+	"\bresource\x18\x01 \x01(\v2\".protomcp.testdata.v1.MaskResourceB\x03\xe0A\x02R\bresource\"\xc2\x01\n" +
+	"\x15ChangeResourceRequest\x12C\n" +
+	"\bresource\x18\x01 \x01(\v2\".protomcp.testdata.v1.MaskResourceB\x03\xe0A\x02R\bresource\x12;\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
+	"updateMask\x12'\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\trequestId\"w\n" +
+	"\x14WrongMaskTypeRequest\x12>\n" +
+	"\bresource\x18\x01 \x01(\v2\".protomcp.testdata.v1.MaskResourceR\bresource\x12\x1f\n" +
+	"\vupdate_mask\x18\x02 \x01(\tR\n" +
+	"updateMask*A\n" +
 	"\x06Status\x12\x16\n" +
 	"\x12STATUS_UNSPECIFIED\x10\x00\x12\r\n" +
 	"\tSTATUS_OK\x10\x01\x12\x10\n" +
@@ -1680,48 +2044,54 @@ func file_fixtures_proto_rawDescGZIP() []byte {
 }
 
 var file_fixtures_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_fixtures_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_fixtures_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_fixtures_proto_goTypes = []any{
-	(Status)(0),                    // 0: protomcp.testdata.v1.Status
-	(*Scalars)(nil),                // 1: protomcp.testdata.v1.Scalars
-	(*Enums)(nil),                  // 2: protomcp.testdata.v1.Enums
-	(*Required)(nil),               // 3: protomcp.testdata.v1.Required
-	(*Strings)(nil),                // 4: protomcp.testdata.v1.Strings
-	(*Numeric)(nil),                // 5: protomcp.testdata.v1.Numeric
-	(*Listy)(nil),                  // 6: protomcp.testdata.v1.Listy
-	(*Mapy)(nil),                   // 7: protomcp.testdata.v1.Mapy
-	(*Bytesy)(nil),                 // 8: protomcp.testdata.v1.Bytesy
-	(*WellKnown)(nil),              // 9: protomcp.testdata.v1.WellKnown
-	(*Oneofs)(nil),                 // 10: protomcp.testdata.v1.Oneofs
-	(*Recursive)(nil),              // 11: protomcp.testdata.v1.Recursive
-	(*MutualA)(nil),                // 12: protomcp.testdata.v1.MutualA
-	(*MutualB)(nil),                // 13: protomcp.testdata.v1.MutualB
-	(*Deep)(nil),                   // 14: protomcp.testdata.v1.Deep
-	nil,                            // 15: protomcp.testdata.v1.Mapy.CountsEntry
-	nil,                            // 16: protomcp.testdata.v1.Mapy.ByIdEntry
-	nil,                            // 17: protomcp.testdata.v1.Mapy.ByI32Entry
-	nil,                            // 18: protomcp.testdata.v1.Mapy.ByU32ToEnumEntry
-	nil,                            // 19: protomcp.testdata.v1.Mapy.ByBoolEntry
-	(*Deep_L1)(nil),                // 20: protomcp.testdata.v1.Deep.L1
-	(*Deep_L1_L2)(nil),             // 21: protomcp.testdata.v1.Deep.L1.L2
-	(*Deep_L1_L2_L3)(nil),          // 22: protomcp.testdata.v1.Deep.L1.L2.L3
-	(*timestamppb.Timestamp)(nil),  // 23: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),    // 24: google.protobuf.Duration
-	(*structpb.Struct)(nil),        // 25: google.protobuf.Struct
-	(*structpb.Value)(nil),         // 26: google.protobuf.Value
-	(*structpb.ListValue)(nil),     // 27: google.protobuf.ListValue
-	(*fieldmaskpb.FieldMask)(nil),  // 28: google.protobuf.FieldMask
-	(*anypb.Any)(nil),              // 29: google.protobuf.Any
-	(*emptypb.Empty)(nil),          // 30: google.protobuf.Empty
-	(*wrapperspb.StringValue)(nil), // 31: google.protobuf.StringValue
-	(*wrapperspb.Int32Value)(nil),  // 32: google.protobuf.Int32Value
-	(*wrapperspb.Int64Value)(nil),  // 33: google.protobuf.Int64Value
-	(*wrapperspb.UInt32Value)(nil), // 34: google.protobuf.UInt32Value
-	(*wrapperspb.UInt64Value)(nil), // 35: google.protobuf.UInt64Value
-	(*wrapperspb.BoolValue)(nil),   // 36: google.protobuf.BoolValue
-	(*wrapperspb.DoubleValue)(nil), // 37: google.protobuf.DoubleValue
-	(*wrapperspb.FloatValue)(nil),  // 38: google.protobuf.FloatValue
-	(*wrapperspb.BytesValue)(nil),  // 39: google.protobuf.BytesValue
+	(Status)(0),                       // 0: protomcp.testdata.v1.Status
+	(*Scalars)(nil),                   // 1: protomcp.testdata.v1.Scalars
+	(*Enums)(nil),                     // 2: protomcp.testdata.v1.Enums
+	(*Required)(nil),                  // 3: protomcp.testdata.v1.Required
+	(*Strings)(nil),                   // 4: protomcp.testdata.v1.Strings
+	(*Numeric)(nil),                   // 5: protomcp.testdata.v1.Numeric
+	(*Listy)(nil),                     // 6: protomcp.testdata.v1.Listy
+	(*Mapy)(nil),                      // 7: protomcp.testdata.v1.Mapy
+	(*Bytesy)(nil),                    // 8: protomcp.testdata.v1.Bytesy
+	(*WellKnown)(nil),                 // 9: protomcp.testdata.v1.WellKnown
+	(*Oneofs)(nil),                    // 10: protomcp.testdata.v1.Oneofs
+	(*Recursive)(nil),                 // 11: protomcp.testdata.v1.Recursive
+	(*MutualA)(nil),                   // 12: protomcp.testdata.v1.MutualA
+	(*MutualB)(nil),                   // 13: protomcp.testdata.v1.MutualB
+	(*Deep)(nil),                      // 14: protomcp.testdata.v1.Deep
+	(*MaskResource)(nil),              // 15: protomcp.testdata.v1.MaskResource
+	(*MaskDetail)(nil),                // 16: protomcp.testdata.v1.MaskDetail
+	(*CreateMaskResourceRequest)(nil), // 17: protomcp.testdata.v1.CreateMaskResourceRequest
+	(*ChangeResourceRequest)(nil),     // 18: protomcp.testdata.v1.ChangeResourceRequest
+	(*WrongMaskTypeRequest)(nil),      // 19: protomcp.testdata.v1.WrongMaskTypeRequest
+	nil,                               // 20: protomcp.testdata.v1.Mapy.CountsEntry
+	nil,                               // 21: protomcp.testdata.v1.Mapy.ByIdEntry
+	nil,                               // 22: protomcp.testdata.v1.Mapy.ByI32Entry
+	nil,                               // 23: protomcp.testdata.v1.Mapy.ByU32ToEnumEntry
+	nil,                               // 24: protomcp.testdata.v1.Mapy.ByBoolEntry
+	(*Deep_L1)(nil),                   // 25: protomcp.testdata.v1.Deep.L1
+	(*Deep_L1_L2)(nil),                // 26: protomcp.testdata.v1.Deep.L1.L2
+	(*Deep_L1_L2_L3)(nil),             // 27: protomcp.testdata.v1.Deep.L1.L2.L3
+	nil,                               // 28: protomcp.testdata.v1.MaskResource.LabelsEntry
+	(*timestamppb.Timestamp)(nil),     // 29: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),       // 30: google.protobuf.Duration
+	(*structpb.Struct)(nil),           // 31: google.protobuf.Struct
+	(*structpb.Value)(nil),            // 32: google.protobuf.Value
+	(*structpb.ListValue)(nil),        // 33: google.protobuf.ListValue
+	(*fieldmaskpb.FieldMask)(nil),     // 34: google.protobuf.FieldMask
+	(*anypb.Any)(nil),                 // 35: google.protobuf.Any
+	(*emptypb.Empty)(nil),             // 36: google.protobuf.Empty
+	(*wrapperspb.StringValue)(nil),    // 37: google.protobuf.StringValue
+	(*wrapperspb.Int32Value)(nil),     // 38: google.protobuf.Int32Value
+	(*wrapperspb.Int64Value)(nil),     // 39: google.protobuf.Int64Value
+	(*wrapperspb.UInt32Value)(nil),    // 40: google.protobuf.UInt32Value
+	(*wrapperspb.UInt64Value)(nil),    // 41: google.protobuf.UInt64Value
+	(*wrapperspb.BoolValue)(nil),      // 42: google.protobuf.BoolValue
+	(*wrapperspb.DoubleValue)(nil),    // 43: google.protobuf.DoubleValue
+	(*wrapperspb.FloatValue)(nil),     // 44: google.protobuf.FloatValue
+	(*wrapperspb.BytesValue)(nil),     // 45: google.protobuf.BytesValue
 }
 var file_fixtures_proto_depIdxs = []int32{
 	0,  // 0: protomcp.testdata.v1.Enums.plain:type_name -> protomcp.testdata.v1.Status
@@ -1731,43 +2101,49 @@ var file_fixtures_proto_depIdxs = []int32{
 	0,  // 4: protomcp.testdata.v1.Enums.not_in:type_name -> protomcp.testdata.v1.Status
 	1,  // 5: protomcp.testdata.v1.Listy.nested_messages:type_name -> protomcp.testdata.v1.Scalars
 	0,  // 6: protomcp.testdata.v1.Listy.statuses:type_name -> protomcp.testdata.v1.Status
-	15, // 7: protomcp.testdata.v1.Mapy.counts:type_name -> protomcp.testdata.v1.Mapy.CountsEntry
-	16, // 8: protomcp.testdata.v1.Mapy.by_id:type_name -> protomcp.testdata.v1.Mapy.ByIdEntry
-	17, // 9: protomcp.testdata.v1.Mapy.by_i32:type_name -> protomcp.testdata.v1.Mapy.ByI32Entry
-	18, // 10: protomcp.testdata.v1.Mapy.by_u32_to_enum:type_name -> protomcp.testdata.v1.Mapy.ByU32ToEnumEntry
-	19, // 11: protomcp.testdata.v1.Mapy.by_bool:type_name -> protomcp.testdata.v1.Mapy.ByBoolEntry
-	23, // 12: protomcp.testdata.v1.WellKnown.ts:type_name -> google.protobuf.Timestamp
-	24, // 13: protomcp.testdata.v1.WellKnown.dur:type_name -> google.protobuf.Duration
-	25, // 14: protomcp.testdata.v1.WellKnown.obj:type_name -> google.protobuf.Struct
-	26, // 15: protomcp.testdata.v1.WellKnown.any_value:type_name -> google.protobuf.Value
-	27, // 16: protomcp.testdata.v1.WellKnown.lst:type_name -> google.protobuf.ListValue
-	28, // 17: protomcp.testdata.v1.WellKnown.mask:type_name -> google.protobuf.FieldMask
-	29, // 18: protomcp.testdata.v1.WellKnown.pkt:type_name -> google.protobuf.Any
-	30, // 19: protomcp.testdata.v1.WellKnown.empty:type_name -> google.protobuf.Empty
-	31, // 20: protomcp.testdata.v1.WellKnown.sv:type_name -> google.protobuf.StringValue
-	32, // 21: protomcp.testdata.v1.WellKnown.i32v:type_name -> google.protobuf.Int32Value
-	33, // 22: protomcp.testdata.v1.WellKnown.i64v:type_name -> google.protobuf.Int64Value
-	34, // 23: protomcp.testdata.v1.WellKnown.u32v:type_name -> google.protobuf.UInt32Value
-	35, // 24: protomcp.testdata.v1.WellKnown.u64v:type_name -> google.protobuf.UInt64Value
-	36, // 25: protomcp.testdata.v1.WellKnown.bv:type_name -> google.protobuf.BoolValue
-	37, // 26: protomcp.testdata.v1.WellKnown.dv:type_name -> google.protobuf.DoubleValue
-	38, // 27: protomcp.testdata.v1.WellKnown.fv:type_name -> google.protobuf.FloatValue
-	39, // 28: protomcp.testdata.v1.WellKnown.bytesv:type_name -> google.protobuf.BytesValue
+	20, // 7: protomcp.testdata.v1.Mapy.counts:type_name -> protomcp.testdata.v1.Mapy.CountsEntry
+	21, // 8: protomcp.testdata.v1.Mapy.by_id:type_name -> protomcp.testdata.v1.Mapy.ByIdEntry
+	22, // 9: protomcp.testdata.v1.Mapy.by_i32:type_name -> protomcp.testdata.v1.Mapy.ByI32Entry
+	23, // 10: protomcp.testdata.v1.Mapy.by_u32_to_enum:type_name -> protomcp.testdata.v1.Mapy.ByU32ToEnumEntry
+	24, // 11: protomcp.testdata.v1.Mapy.by_bool:type_name -> protomcp.testdata.v1.Mapy.ByBoolEntry
+	29, // 12: protomcp.testdata.v1.WellKnown.ts:type_name -> google.protobuf.Timestamp
+	30, // 13: protomcp.testdata.v1.WellKnown.dur:type_name -> google.protobuf.Duration
+	31, // 14: protomcp.testdata.v1.WellKnown.obj:type_name -> google.protobuf.Struct
+	32, // 15: protomcp.testdata.v1.WellKnown.any_value:type_name -> google.protobuf.Value
+	33, // 16: protomcp.testdata.v1.WellKnown.lst:type_name -> google.protobuf.ListValue
+	34, // 17: protomcp.testdata.v1.WellKnown.mask:type_name -> google.protobuf.FieldMask
+	35, // 18: protomcp.testdata.v1.WellKnown.pkt:type_name -> google.protobuf.Any
+	36, // 19: protomcp.testdata.v1.WellKnown.empty:type_name -> google.protobuf.Empty
+	37, // 20: protomcp.testdata.v1.WellKnown.sv:type_name -> google.protobuf.StringValue
+	38, // 21: protomcp.testdata.v1.WellKnown.i32v:type_name -> google.protobuf.Int32Value
+	39, // 22: protomcp.testdata.v1.WellKnown.i64v:type_name -> google.protobuf.Int64Value
+	40, // 23: protomcp.testdata.v1.WellKnown.u32v:type_name -> google.protobuf.UInt32Value
+	41, // 24: protomcp.testdata.v1.WellKnown.u64v:type_name -> google.protobuf.UInt64Value
+	42, // 25: protomcp.testdata.v1.WellKnown.bv:type_name -> google.protobuf.BoolValue
+	43, // 26: protomcp.testdata.v1.WellKnown.dv:type_name -> google.protobuf.DoubleValue
+	44, // 27: protomcp.testdata.v1.WellKnown.fv:type_name -> google.protobuf.FloatValue
+	45, // 28: protomcp.testdata.v1.WellKnown.bytesv:type_name -> google.protobuf.BytesValue
 	1,  // 29: protomcp.testdata.v1.Oneofs.nested:type_name -> protomcp.testdata.v1.Scalars
 	0,  // 30: protomcp.testdata.v1.Oneofs.label:type_name -> protomcp.testdata.v1.Status
 	11, // 31: protomcp.testdata.v1.Recursive.child:type_name -> protomcp.testdata.v1.Recursive
 	13, // 32: protomcp.testdata.v1.MutualA.peer:type_name -> protomcp.testdata.v1.MutualB
 	12, // 33: protomcp.testdata.v1.MutualB.peer:type_name -> protomcp.testdata.v1.MutualA
-	20, // 34: protomcp.testdata.v1.Deep.l1:type_name -> protomcp.testdata.v1.Deep.L1
-	1,  // 35: protomcp.testdata.v1.Mapy.ByI32Entry.value:type_name -> protomcp.testdata.v1.Scalars
-	0,  // 36: protomcp.testdata.v1.Mapy.ByU32ToEnumEntry.value:type_name -> protomcp.testdata.v1.Status
-	21, // 37: protomcp.testdata.v1.Deep.L1.l2:type_name -> protomcp.testdata.v1.Deep.L1.L2
-	22, // 38: protomcp.testdata.v1.Deep.L1.L2.l3:type_name -> protomcp.testdata.v1.Deep.L1.L2.L3
-	39, // [39:39] is the sub-list for method output_type
-	39, // [39:39] is the sub-list for method input_type
-	39, // [39:39] is the sub-list for extension type_name
-	39, // [39:39] is the sub-list for extension extendee
-	0,  // [0:39] is the sub-list for field type_name
+	25, // 34: protomcp.testdata.v1.Deep.l1:type_name -> protomcp.testdata.v1.Deep.L1
+	28, // 35: protomcp.testdata.v1.MaskResource.labels:type_name -> protomcp.testdata.v1.MaskResource.LabelsEntry
+	16, // 36: protomcp.testdata.v1.MaskResource.detail:type_name -> protomcp.testdata.v1.MaskDetail
+	15, // 37: protomcp.testdata.v1.CreateMaskResourceRequest.resource:type_name -> protomcp.testdata.v1.MaskResource
+	15, // 38: protomcp.testdata.v1.ChangeResourceRequest.resource:type_name -> protomcp.testdata.v1.MaskResource
+	34, // 39: protomcp.testdata.v1.ChangeResourceRequest.update_mask:type_name -> google.protobuf.FieldMask
+	15, // 40: protomcp.testdata.v1.WrongMaskTypeRequest.resource:type_name -> protomcp.testdata.v1.MaskResource
+	1,  // 41: protomcp.testdata.v1.Mapy.ByI32Entry.value:type_name -> protomcp.testdata.v1.Scalars
+	0,  // 42: protomcp.testdata.v1.Mapy.ByU32ToEnumEntry.value:type_name -> protomcp.testdata.v1.Status
+	26, // 43: protomcp.testdata.v1.Deep.L1.l2:type_name -> protomcp.testdata.v1.Deep.L1.L2
+	27, // 44: protomcp.testdata.v1.Deep.L1.L2.l3:type_name -> protomcp.testdata.v1.Deep.L1.L2.L3
+	45, // [45:45] is the sub-list for method output_type
+	45, // [45:45] is the sub-list for method input_type
+	45, // [45:45] is the sub-list for extension type_name
+	45, // [45:45] is the sub-list for extension extendee
+	0,  // [0:45] is the sub-list for field type_name
 }
 
 func init() { file_fixtures_proto_init() }
@@ -1783,13 +2159,17 @@ func file_fixtures_proto_init() {
 		(*Oneofs_Reason)(nil),
 		(*Oneofs_Silent)(nil),
 	}
+	file_fixtures_proto_msgTypes[14].OneofWrappers = []any{
+		(*MaskResource_Text)(nil),
+		(*MaskResource_Count)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fixtures_proto_rawDesc), len(file_fixtures_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   22,
+			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

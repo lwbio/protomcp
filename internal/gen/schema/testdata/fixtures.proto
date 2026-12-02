@@ -4,6 +4,7 @@ package protomcp.testdata.v1;
 
 import "buf/validate/validate.proto";
 import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
 import "google/protobuf/any.proto";
 import "google/protobuf/duration.proto";
 import "google/protobuf/empty.proto";
@@ -215,4 +216,36 @@ message Deep {
     L2 l2 = 1;
   }
   L1 l1 = 1;
+}
+
+// MaskResource is shared by create, update, and output schemas.
+message MaskResource {
+  option (google.api.resource) = { type: "example.com/MaskResource" pattern: "resources/{resource}" };
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER, (buf.validate.field).string.pattern = "^resources/[^/]+$"];
+  string title = 2 [(google.api.field_behavior) = REQUIRED, (buf.validate.field).string.max_len = 20];
+  repeated string tags = 3 [(buf.validate.field).repeated = {min_items: 1, items: {string: {max_len: 5}}}];
+  map<string, string> labels = 4 [(buf.validate.field).map = {keys: {string: {max_len: 5}}, values: {string: {max_len: 5}}}];
+  MaskDetail detail = 5;
+  string computed = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  oneof choice {
+    string text = 7 [(buf.validate.field).string.max_len = 5];
+    int32 count = 8 [(buf.validate.field).int32.gte = 1];
+  }
+}
+message MaskDetail {
+  string text = 1 [(google.api.field_behavior) = REQUIRED, (buf.validate.field).string.max_len = 5];
+}
+message CreateMaskResourceRequest {
+  MaskResource resource = 1 [(google.api.field_behavior) = REQUIRED];
+}
+// The field name and type, not the message name, select partial-update semantics.
+message ChangeResourceRequest {
+  MaskResource resource = 1 [(google.api.field_behavior) = REQUIRED];
+  google.protobuf.FieldMask update_mask = 2;
+  string request_id = 3 [(buf.validate.field).string.uuid = true];
+}
+// A similarly named field of the wrong type must not enable partial validation.
+message WrongMaskTypeRequest {
+  MaskResource resource = 1;
+  string update_mask = 2;
 }

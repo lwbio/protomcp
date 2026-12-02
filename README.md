@@ -796,3 +796,15 @@ Acknowledgement: the idea of "annotation-required to expose" came from looking a
 ## License
 
 [Apache 2.0](LICENSE).
+
+### Partial-update input schemas
+
+When a request declares a singular `google.protobuf.FieldMask update_mask`, its
+singular resource fields (annotated `google.api.resource`) are rendered as partial
+inputs. Their `IDENTIFIER` fields stay required and keep validation constraints;
+mutable value constraints and requiredness are deferred to the upstream gRPC
+validator, which must apply the effective mask. This permits requests that update
+one field without supplying other required resource fields, and ignores invalid
+values in fields that are not selected. Field types and OUTPUT_ONLY exclusion
+remain enforced. Create requests, other request fields, and output schemas retain
+their existing constraints. No new annotation or generator option is required.
