@@ -811,11 +811,24 @@ their existing constraints. No new annotation or generator option is required.
 
 ### Tool argument validation
 
-Generated tools advertise their input JSON Schema, but no longer execute it at
-call time or apply its defaults. They use the SDK's low-level registration API:
+By default, generated tools advertise their input JSON Schema without executing
+it at call time or applying its defaults. They use the SDK's low-level registration API:
 ProtoJSON still rejects malformed JSON, unknown fields and incompatible protobuf
 types, and OUTPUT_ONLY fields are still cleared. Field constraints, requiredness
 and update-mask semantics must be enforced by the upstream gRPC service for every
 call. This also applies to requests that bypass MCP. Regenerate existing tool
 bindings to adopt this behavior. Successful output schema validation and output
 defaults are retained after result processors; tool errors bypass success schemas.
+
+To opt into SDK input schema validation and input defaults at construction:
+
+```go
+srv := protomcp.New("example", "v1", protomcp.WithToolInputValidation(true))
+```
+
+The default is `false`, preserving upstream-only field validation. The last
+`WithToolInputValidation` option wins. This affects generated tools registered
+through `srv.AddTool`, not manually registered SDK tools, prompts, or resources.
+It validates the advertised schema: partial-update resource value constraints
+remain delegated to gRPC because their input schemas omit those constraints.
+Output validation and ProtoJSON decoding remain enabled in either mode.

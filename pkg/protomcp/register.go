@@ -26,10 +26,15 @@ func MustParseSchema(src string) *jsonschema.Schema {
 // BoolPtr returns a pointer to v.
 func BoolPtr(v bool) *bool { return &v }
 
-// AddTool registers generated handlers without executing the advertised input
-// schema. ProtoJSON decoding remains in the handler; field validation belongs
-// to the upstream RPC. Output validation is retained after result processors.
+// AddTool registers generated handlers with optional SDK input validation.
+// By default, ProtoJSON decoding remains in the handler and field validation
+// belongs to the upstream RPC. Output validation is always retained.
 func (s *Server) AddTool(tool *mcp.Tool, handler mcp.ToolHandlerFor[json.RawMessage, any]) {
+	if s.validateToolInput {
+		mcp.AddTool(s.SDK(), tool, handler)
+		return
+	}
+
 	output, err := resolveOutputSchema(tool.OutputSchema)
 	if err != nil {
 		panic(fmt.Errorf("protomcp: tool %s output schema: %w", tool.Name, err))

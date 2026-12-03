@@ -40,6 +40,8 @@ type Server struct {
 	sdkOpts  *mcp.ServerOptions
 	httpOpts *mcp.StreamableHTTPOptions
 
+	validateToolInput bool
+
 	protoMarshal   protojson.MarshalOptions
 	protoUnmarshal protojson.UnmarshalOptions
 }
@@ -48,6 +50,13 @@ type Server struct {
 // collectors panic on nil elements; single-value replacements treat nil
 // or empty input as a no-op.
 type ServerOption func(*Server)
+
+// WithToolInputValidation enables SDK input JSON Schema validation and defaults
+// for generated tools. Disabled by default: protobuf decoding and upstream RPC
+// validation still run. Output validation is unaffected. The last option wins.
+func WithToolInputValidation(enabled bool) ServerOption {
+	return func(s *Server) { s.validateToolInput = enabled }
+}
 
 // WithToolMiddleware appends ToolMiddleware to the chain. The first
 // argument is the outermost wrapper; multiple calls accumulate. Panics
