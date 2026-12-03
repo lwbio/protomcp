@@ -808,3 +808,14 @@ one field without supplying other required resource fields, and ignores invalid
 values in fields that are not selected. Field types and OUTPUT_ONLY exclusion
 remain enforced. Create requests, other request fields, and output schemas retain
 their existing constraints. No new annotation or generator option is required.
+
+### Tool argument validation
+
+Generated tools advertise their input JSON Schema, but no longer execute it at
+call time or apply its defaults. They use the SDK's low-level registration API:
+ProtoJSON still rejects malformed JSON, unknown fields and incompatible protobuf
+types, and OUTPUT_ONLY fields are still cleared. Field constraints, requiredness
+and update-mask semantics must be enforced by the upstream gRPC service for every
+call. This also applies to requests that bypass MCP. Regenerate existing tool
+bindings to adopt this behavior. Successful output schema validation and output
+defaults are retained after result processors; tool errors bypass success schemas.

@@ -189,7 +189,7 @@ func (s *Server) HandleToolError(ctx context.Context, req *mcp.CallToolRequest, 
 
 // FinishToolCall is the wrap-up entry point generated code uses. The
 // second return is the tool's Out value: result.StructuredContent for
-// success, untyped nil for IsError results so the SDK skips validating
+// success, untyped nil for IsError results so registration skips validating
 // the google.rpc.Status shape against the success OutputSchema.
 // ToolResultProcessor errors propagate as JSON-RPC errors without
 // re-entering ToolErrorHandler.

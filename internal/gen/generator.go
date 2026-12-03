@@ -101,7 +101,6 @@ type toolTemplateData struct {
 
 	QMCPCallReq        string
 	QMCPCallResult     string
-	QMCPAddTool        string
 	QMCPTool           string
 	QJSONRaw           string
 	QMetadataMD        string
@@ -643,7 +642,6 @@ func buildToolTemplateData(
 		},
 		QMCPCallReq:                    mcpCallReq,
 		QMCPCallResult:                 mcpPkg + ".CallToolResult",
-		QMCPAddTool:                    mcpPkg + ".AddTool",
 		QMCPTool:                       mcpPkg + ".Tool",
 		QMCPContent:                    mcpPkg + ".Content",
 		QMCPTextContent:                mcpPkg + ".TextContent",
