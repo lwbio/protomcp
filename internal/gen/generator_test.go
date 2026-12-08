@@ -46,6 +46,8 @@ func TestGenerate_Greeter(t *testing.T) {
 
 	cases := []substringCase{
 		{"register function", true, "RegisterGreeterMCPTools"},
+		{"delegated input validation", true, "srv.AddTool("},
+		{"no typed SDK validation", false, "mcp.AddTool("},
 		{"SayHello tool", true, `"Greeter_SayHello"`},
 		{"StreamGreetings tool", true, `"Greeter_StreamGreetings"`},
 		{"unannotated Internal RPC is not exposed", false, "\"Greeter_Internal\""},

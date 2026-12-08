@@ -2,6 +2,7 @@ package schema
 
 import (
 	"encoding/json"
+	"os"
 	"reflect"
 	"sort"
 	"testing"
@@ -380,4 +381,73 @@ func TestSchemaIsJSONSerializable(t *testing.T) {
 		})
 	}
 	_ = proto.Message(nil) // silence unused import if it happens
+}
+
+func TestPartialUpdateSchemas(t *testing.T) {
+	for _, tc := range []struct {
+		name, message   string
+		output, partial bool
+	}{
+		{"create", "CreateMaskResourceRequest", false, false},
+		{"update", "ChangeResourceRequest", false, true},
+		{"wrong_type", "WrongMaskTypeRequest", false, false},
+		{"output", "ChangeResourceRequest", true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			md := descByName(t, "protomcp.testdata.v1."+tc.message)
+			s := ForInput(md, Options{})
+			if tc.output {
+				s = ForOutput(md, Options{})
+			}
+			root := jsonRound(t, s)
+			resource := get(t, root, "properties", "resource").(map[string]any)
+			required := requiredSet(resource)
+			if tc.partial {
+				if !required["name"] || required["title"] {
+					t.Fatalf("update required fields: %v", required)
+				}
+				for _, path := range [][]string{
+					{"properties", "title", "maxLength"}, {"properties", "tags", "minItems"},
+					{"properties", "tags", "items", "maxLength"}, {"properties", "labels", "propertyNames", "maxLength"},
+					{"properties", "labels", "additionalProperties", "maxLength"}, {"properties", "detail", "required"},
+					{"properties", "detail", "properties", "text", "maxLength"}, {"properties", "text", "maxLength"},
+					{"properties", "count", "minimum"}, {"anyOf"},
+				} {
+					if got := get(t, resource, path...); got != nil {
+						t.Errorf("unselected constraint %v: %v", path, got)
+					}
+				}
+				if get(t, root, "properties", "requestId", "format") != "uuid" {
+					t.Fatal("request constraint lost")
+				}
+				encoded, err := json.MarshalIndent(s, "", "  ")
+				if err != nil {
+					t.Fatal(err)
+				}
+				if os.Getenv("UPDATE_GOLDEN") == "1" {
+					if err = os.WriteFile("testdata/partial_update.golden.json", append(encoded, '\n'), 0600); err != nil {
+						t.Fatal(err)
+					}
+				}
+				expected, err := os.ReadFile("testdata/partial_update.golden.json")
+				if err != nil {
+					t.Fatal(err)
+				}
+				if string(encoded)+"\n" != string(expected) {
+					t.Fatalf("partial update golden differs: %s", encoded)
+				}
+			} else if !required["title"] || get(t, resource, "properties", "title", "maxLength") != float64(20) {
+				t.Fatalf("full resource schema lost constraints: %v", resource)
+			}
+			if get(t, resource, "properties", "name", "pattern") != "^resources/[^/]+$" {
+				t.Fatal("identifier constraint lost")
+			}
+			if get(t, resource, "properties", "title", "type") != "string" {
+				t.Fatal("field type lost")
+			}
+			if !tc.output && get(t, resource, "properties", "computed") != nil {
+				t.Fatal("output-only field exposed")
+			}
+		})
+	}
 }

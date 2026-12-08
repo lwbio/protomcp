@@ -796,3 +796,39 @@ Acknowledgement: the idea of "annotation-required to expose" came from looking a
 ## License
 
 [Apache 2.0](LICENSE).
+
+### Partial-update input schemas
+
+When a request declares a singular `google.protobuf.FieldMask update_mask`, its
+singular resource fields (annotated `google.api.resource`) are rendered as partial
+inputs. Their `IDENTIFIER` fields stay required and keep validation constraints;
+mutable value constraints and requiredness are deferred to the upstream gRPC
+validator, which must apply the effective mask. This permits requests that update
+one field without supplying other required resource fields, and ignores invalid
+values in fields that are not selected. Field types and OUTPUT_ONLY exclusion
+remain enforced. Create requests, other request fields, and output schemas retain
+their existing constraints. No new annotation or generator option is required.
+
+### Tool argument validation
+
+By default, generated tools advertise their input JSON Schema without executing
+it at call time or applying its defaults. They use the SDK's low-level registration API:
+ProtoJSON still rejects malformed JSON, unknown fields and incompatible protobuf
+types, and OUTPUT_ONLY fields are still cleared. Field constraints, requiredness
+and update-mask semantics must be enforced by the upstream gRPC service for every
+call. This also applies to requests that bypass MCP. Regenerate existing tool
+bindings to adopt this behavior. Successful output schema validation and output
+defaults are retained after result processors; tool errors bypass success schemas.
+
+To opt into SDK input schema validation and input defaults at construction:
+
+```go
+srv := protomcp.New("example", "v1", protomcp.WithToolInputValidation(true))
+```
+
+The default is `false`, preserving upstream-only field validation. The last
+`WithToolInputValidation` option wins. This affects generated tools registered
+through `srv.AddTool`, not manually registered SDK tools, prompts, or resources.
+It validates the advertised schema: partial-update resource value constraints
+remain delegated to gRPC because their input schemas omit those constraints.
+Output validation and ProtoJSON decoding remain enabled in either mode.

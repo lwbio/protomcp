@@ -1,0 +1,59 @@
+{
+  "properties": {
+    "requestId": {
+      "format": "uuid",
+      "type": "string"
+    },
+    "resource": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "detail": {
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "name": {
+          "pattern": "^resources/[^/]+$",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "updateMask": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "resource"
+  ],
+  "type": "object"
+}
